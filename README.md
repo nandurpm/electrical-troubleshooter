@@ -4,19 +4,19 @@
 
 > **Critical boundary:** Do **not** work on exposed energized equipment. Isolate, lock out, and verify equipment is de-energized; use qualified personnel where required. This framework is educational, uses generic observational guidance only, and never instructs live probing, bypassing protection, or work inside unsafe compartments.
 
-The included guides cover motor non-start, basic control-panel fault, sensor non-response, and power-supply diagnostic contexts. Every guide begins with a safety confirmation and routes uncertainty to a safe stop/qualified-service state.
+The included guides cover motor non-start, basic control-panel fault, sensor non-response, and power-supply diagnostic contexts. Every bundled guide begins with a safety confirmation and routes uncertainty to a qualified-service stop. The interactive viewer separately requires confirmation before traversal, including after import, reset or editing. Structural and wording checks cannot certify electrical safety or replace qualified review of custom guides.
 
 | Layer | Local behavior |
 |---|---|
 | Schema | Versioned `1` decision tree with question/terminal nodes and validated links. |
-| Safety validator | Requires the isolation/lockout/qualified-personnel boundary, rejects cycles, missing links, and potentially unsafe exposed/live/energized work language. |
+| Safety validator | Requires the isolation/lockout/qualified-personnel boundary, checks cycles and missing links throughout the project and screens potentially unsafe exposed/live/energized work wording (heuristic only). |
 | Renderer | Presents branch choices, warning, explanation, back, and reset controls. |
 | Visual editor | Lets users edit selected local nodes and safely validates before saving. |
 | Import/export | Reads JSON or JSON-form YAML 1.2; exports JSON and JSON-form YAML without external dependencies. |
 
 ## Local Linux and Windows use
 
-Install **Node.js 22+** and pnpm. This is a portable local application, not a hosted service or native installer, and has no public website URL.
+Install **Node.js 22+** and pnpm. This is a portable local application, with a separate synthetic hosted demo and no native installer.
 
 | Task | Linux / macOS shell | Windows PowerShell or Command Prompt |
 |---|---|---|
@@ -25,7 +25,7 @@ Install **Node.js 22+** and pnpm. This is a portable local application, not a ho
 | Validate an exported guide | `./run-local.sh validate guide.json` | `run-local.cmd validate guide.json` |
 | Serve a local workspace | `./run-local.sh serve reports/demo --port=4069` | `run-local.cmd serve reports\demo --port=4069` |
 
-The report server binds only to `127.0.0.1`. Exported guides remain local unless you intentionally share them.
+Local report serving binds only to `127.0.0.1` and exposes the two documented generated asset names. The hosted demo renders the bundled educational example in memory, binds publicly only on Render, and never reads local report directories. Exported guides remain local unless you intentionally share them.
 
 ## Validation
 
